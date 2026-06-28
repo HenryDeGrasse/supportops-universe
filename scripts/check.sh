@@ -6,6 +6,10 @@ remove_stale_pid_files .devlogs/*.pid
 
 uv sync
 pnpm install
+if [[ ! -f .env && -f .env.example ]]; then
+  cp .env.example .env
+  echo "Created .env from .env.example for local check preflight."
+fi
 find scripts -maxdepth 2 -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n
 uv run python - <<'PY'
 from pathlib import Path

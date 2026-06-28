@@ -260,7 +260,7 @@ The deep suite can fail with `process_violation` if the agent reaches a correct-
 
 Current recorded results in `docs/results.md` include:
 
-- `uv run pytest`: 219 passed.
+- `uv run pytest`: 220 passed.
 - `support_v0` validates with 50 tasks.
 - `deep_10` validates with 10 hard long-horizon tasks.
 - `oracle-tool` passes `support_v0` 50/50.

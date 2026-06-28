@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ! -f .env && -f .env.example ]]; then
+  cp .env.example .env
+  echo "Created .env from .env.example for release check preflight."
+fi
 uv run supportops acceptance-status --strict-env >/tmp/supportops-release-env.txt
 uv run ruff check .
 uv run mypy supportops

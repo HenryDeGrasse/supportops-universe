@@ -169,7 +169,7 @@ The engineering-law pass expands provenance with software version, nullable agen
 
 The maintained validation summary is `docs/results.md`. Current recorded evidence includes:
 
-- `uv run pytest`: 219 passed.
+- `uv run pytest`: 220 passed.
 - `support_v0` validation: 50 tasks.
 - `deep_10` validation: 10 hard long-horizon tasks.
 - `ops_recovery_pilot` validation: 10 hard causal-recovery tasks.

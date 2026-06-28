@@ -96,7 +96,7 @@ Latest local validation in this workspace:
 - Local gate refresh on 2026-06-27:
   - `scripts/check.sh`: passed after the wheel package-data check was generalized to verify the current source tree instead of a stale fixed task count.
   - The wheel now verifies inclusion of all 170 YAML task specs and every suite manifest under `supportops/tasks/suites`.
-  - The gate ran dependency sync, workflow YAML parsing, shell syntax checks, `ruff`, `mypy`, `pytest` with 219 passed, Alembic migration, suite validation, acceptance-status checks, wheel build/install validation, Docker Compose config, frontend build, `support_v0` null/oracle baselines, `deep_10` oracle baseline, scripted browser smoke, and demo manifest generation.
+  - The gate ran dependency sync, workflow YAML parsing, shell syntax checks, `ruff`, `mypy`, `pytest` with 220 passed, Alembic migration, suite validation, acceptance-status checks, wheel build/install validation, Docker Compose config, frontend build, `support_v0` null/oracle baselines, `deep_10` oracle baseline, scripted browser smoke, and demo manifest generation.
   - `support_v0` null baseline: 0/50 passed, expected verifier failures.
   - `support_v0` oracle-tool baseline: 50/50 passed.
   - `deep_10` oracle-tool baseline: 10/10 passed.
@@ -107,10 +107,10 @@ Latest local validation in this workspace:
   - Added full provenance fields to run configs and episode `hashes.json`: benchmark/software version, git commit, suite/task/seed/state/verifier/policy-graph hashes, agent/prompt/model metadata, max steps, tool/browser mode, and timestamp.
   - Added generated `failure_gallery.md` alongside failure examples, failure taxonomy, and failure chart artifacts.
   - Added claims ledger, measurement philosophy, reproducibility guide, verifier contracts, security model, supply-chain notes, ADRs, engineering principles, contributing guide, changelog, citation metadata, and PR template.
-- `scripts/release_check.sh`: passed on 2026-06-01 after the engineering-law changes; it ran ruff, mypy, 219 pytest tests, suite validation, determinism replay, frontend build, artifact validation, oracle runs for smoke/deep/recovery/recovery-v1/infeasible/approval-SLA suites, null-fail assertions for stable suites, mutation-gate assertions for stable suites, and Docker Compose config validation.
+- `scripts/release_check.sh`: passed on 2026-06-01 after the engineering-law changes; it ran ruff, mypy, 220 pytest tests, suite validation, determinism replay, frontend build, artifact validation, oracle runs for smoke/deep/recovery/recovery-v1/infeasible/approval-SLA suites, null-fail assertions for stable suites, mutation-gate assertions for stable suites, and Docker Compose config validation.
 - `uv run ruff check .`: passed.
 - `uv run mypy supportops`: passed.
-- `uv run pytest`: 219 passed.
+- `uv run pytest`: 220 passed.
 - `uv run supportops baseline-matrix --suites ops_recovery_v1_50,infeasible_ops_v1_30,approval_sla_v1_20 --output-dir runs/baseline_matrix_next`: passed and wrote `runs/baseline_matrix_next/baseline_matrix.json` with 11 completed rows, 9 skipped model/browser-backed rows, and 1 unsupported oracle-state row.
 - Latest oracle/null preservation matrix passed: `oracle-tool` pass rate 1.0 and `null` pass rate 0.0 for `support_v0`, `deep_10`, `ops_recovery_pilot`, `ops_recovery_v1_50`, `infeasible_ops_v1_30`, and `approval_sla_v1_20`.
 - Latest severity-aware mutation matrix passed for `support_v0`, `deep_10`, `ops_recovery_pilot`, `ops_recovery_v1_50`, `infeasible_ops_v1_30`, and `approval_sla_v1_20`: 100.00% overall expected rejection, 100.00% critical rejection, 0 false accepts, and 0 critical false accepts for every suite in `runs/verifier_mutation_release`.

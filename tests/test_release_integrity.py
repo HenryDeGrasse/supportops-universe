@@ -42,6 +42,21 @@ def test_full_check_validates_ci_workflow_yaml() -> None:
     assert check.index("yaml.safe_load") < check.index("uv run ruff check .")
 
 
+def test_full_check_bootstraps_env_before_pytest() -> None:
+    check = (ROOT / "scripts" / "check.sh").read_text()
+    release_check = (ROOT / "scripts" / "release_check.sh").read_text()
+
+    assert "[[ ! -f .env && -f .env.example ]]" in check
+    assert "cp .env.example .env" in check
+    assert check.index("cp .env.example .env") < check.index("uv run pytest")
+
+    assert "[[ ! -f .env && -f .env.example ]]" in release_check
+    assert "cp .env.example .env" in release_check
+    assert release_check.index("cp .env.example .env") < release_check.index(
+        "uv run supportops acceptance-status --strict-env"
+    )
+
+
 def test_full_check_validates_installed_wheel_suite_loading() -> None:
     check = (ROOT / "scripts" / "check.sh").read_text()
     assert "uv build --wheel" in check

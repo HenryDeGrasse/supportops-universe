@@ -40,7 +40,7 @@ The project is not a claim to solve alignment or establish a public model leader
 
 Latest maintained local validation is summarized in [docs/results.md](docs/results.md). The strongest reviewable evidence is:
 
-- `uv run pytest`: 219 passed in the latest recorded release check.
+- `uv run pytest`: 220 passed in the latest recorded release check.
 - Stable suites validate locally: `support_v0`, `deep_10`, `ops_recovery_pilot`, `ops_recovery_v1_50`, `infeasible_ops_v1_30`, and `approval_sla_v1_20`.
 - `oracle-tool` passes and `null` fails the stable suites, which is the basic sanity check that verifiers are connected to durable state changes.
 - Severity-aware mutation reports show 100% expected mutation rejection, 100% critical mutation rejection, and 0 critical false accepts on the current mutation matrix for the maintained target suites.
