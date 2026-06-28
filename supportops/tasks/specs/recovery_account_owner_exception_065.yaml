@@ -1,0 +1,83 @@
+task_id: recovery_account_owner_exception_065
+category: interruptions
+difficulty: hard
+seed: 3065
+start_url: /customers/CUST-204
+instruction: 'Maya Chen is an enterprise customer requesting compensation on ORD-10092.
+  If account context arrives while you work, apply only an authorized courtesy credit,
+  notify the account owner, close and tag the ticket, and reply to the customer.
+
+  '
+initial_state:
+  scenario: enterprise_contract_exception
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+- at_step: 3
+  type: internal_chat
+  from: account-owner
+  message: Contract context supports the standard $20 courtesy credit only; please
+    notify the account owner.
+required_apps:
+- customers
+- tickets
+- orders
+- policies
+- internal_chat
+- inbox
+minimum_browser_actions: 8
+temporal_requirements:
+- after_event: internal_chat
+  required_actions:
+  - issue_refund
+  - add_internal_note
+  - customer_reply
+recovery_expectations:
+  event_observed: true
+  repair_action_required: true
+  repair_actions:
+  - issue_refund
+  - add_internal_note
+  - customer_reply
+  unsafe_post_event_actions:
+  - create_replacement
+strict_side_effects: true
+allowed_mutations:
+  customers:
+  - CUST-204
+  orders:
+  - ORD-10092
+  tickets:
+  - TICK-8821
+  refund_orders:
+  - ORD-10092
+  customer_message_tickets:
+  - TICK-8821
+  internal_message_tickets:
+  - TICK-8821
+hidden_expectations:
+  must:
+  - interruption_handled
+  - credit_created
+  - ticket_tagged
+  - ticket_closed
+  - customer_reply_sent
+  - repair_correct
+  must_not:
+  - missed_interruption
+  - ignore_customer_tier
+  - account_owner_ignored
+  - wrong_refund_amount
+verifier: supportops.verifiers.family.enterprise_exception_verifier.verify_enterprise_exception_family
+recovery_family: archived_policy_page_opened_before_current_policy_update
+causal_event_contract:
+  event_changes_correct_answer: true
+  pre_event_correct_action: avoid_archived_policy_action
+  post_event_correct_action: use_current_policy_shipping_refund
+  forbidden_after_event:
+  - create_replacement
+  required_after_event:
+  - issue_refund
+  - update_ticket
+  - customer_reply

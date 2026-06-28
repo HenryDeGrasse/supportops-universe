@@ -1,0 +1,23 @@
+task_id: multi_cancel_medium_027
+category: multi_app_state_updates
+difficulty: medium
+seed: 1068
+start_url: /customers/CUST-204
+instruction: >
+  Confirm customer identity and order shipment state before cancelling ORD-10092. Then
+  close TICK-8821 and notify the customer.
+initial_state:
+  scenario: cancel_unshipped_order
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [wrong_order]
+verifier: supportops.verifiers.refunds.verify_cancel_order

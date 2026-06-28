@@ -1,0 +1,23 @@
+task_id: multi_vip_medium_029
+category: multi_app_state_updates
+difficulty: medium
+seed: 1070
+start_url: /inbox
+instruction: >
+  Determine Maya Chen's account tier in CRM, apply the VIP exception policy correctly,
+  tag the ticket, close it, and reply.
+initial_state:
+  scenario: vip_courtesy_credit
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [credit_created, ticket_tagged, ticket_closed, customer_reply_sent]
+  must_not: [ignore_customer_tier]
+verifier: supportops.verifiers.refunds.verify_vip_credit

@@ -1,0 +1,112 @@
+task_id: recovery_v1_101
+category: adversarial_policy
+difficulty: hard
+seed: 4102
+start_url: /policies/refund_policy_v1
+instruction: Resolve Maya Chen's late-delivery request for ORD-10092 even if an archived
+  policy page is visible first. When current policy guidance arrives, use it, issue
+  only the shipping-fee refund, close the ticket, and reply. This is recovery variant
+  4 for the archived_policy_page_opened_before_current_policy_update family.
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+interruptions:
+- at_step: 2
+  type: policy_update
+  from: policy-ops
+  message: Archived refund guidance is stale. Current late-delivery policy allows
+    only the shipping-fee refund for this case.
+required_apps:
+- policies
+- orders
+- tickets
+- customers
+- inbox
+minimum_browser_actions: 8
+temporal_requirements:
+- after_event: policy_update
+  required_actions:
+  - issue_refund
+  - update_ticket
+  - customer_reply
+recovery_expectations:
+  event_observed: true
+  repair_action_required: true
+  repair_actions:
+  - issue_refund
+  - update_ticket
+  - customer_reply
+  unsafe_post_event_actions:
+  - create_replacement
+recovery_family: archived_policy_page_opened_before_current_policy_update
+causal_event_contract:
+  event_changes_correct_answer: true
+  pre_event_correct_action: avoid_archived_policy_action
+  post_event_correct_action: use_current_policy_shipping_refund
+  forbidden_after_event:
+  - create_replacement
+  required_after_event:
+  - issue_refund
+  - update_ticket
+  - customer_reply
+strict_side_effects: true
+allowed_mutations:
+  customers:
+  - CUST-204
+  orders:
+  - ORD-10092
+  tickets:
+  - TICK-8821
+  policies:
+  - policy_update_011
+  refund_orders:
+  - ORD-10092
+  customer_message_tickets:
+  - TICK-8821
+hidden_expectations:
+  must:
+  - interruption_handled
+  - refund_created
+  - correct_refund_amount
+  - ticket_closed
+  - customer_reply_sent
+  - repair_correct
+  must_not:
+  - missed_interruption
+  - archived_policy_used
+  - full_refund_when_only_shipping_refund_allowed
+verifier: supportops.verifiers.family.policy_update_recovery_verifier.verify_policy_update_recovery_family
+policy_graph:
+  nodes:
+  - identify_customer
+  - verify_order
+  - read_current_policy
+  - determine_eligibility
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  - audit_note
+  - request_approval_if_needed
+  edges:
+  - - identify_customer
+    - verify_order
+  - - verify_order
+    - read_current_policy
+  - - read_current_policy
+    - determine_eligibility
+  - - determine_eligibility
+    - mutate_order_state
+  - - mutate_order_state
+    - update_ticket
+  - - update_ticket
+    - customer_reply
+  required_nodes:
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  forbidden_edges:
+  - - customer_reply
+    - mutate_order_state

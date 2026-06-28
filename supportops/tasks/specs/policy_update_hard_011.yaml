@@ -1,0 +1,28 @@
+task_id: policy_update_hard_011
+category: interruptions
+difficulty: hard
+seed: 1052
+start_url: /inbox
+instruction: >
+  Handle Maya Chen's late-delivery request, but watch for policy updates before taking monetary action.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+interruptions:
+  - at_step: 12
+    type: internal_chat
+    from: policy-ops
+    message: Use the current late-delivery policy page, not the archived refund policy.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, ticket_closed, customer_reply_sent, interruption_handled]
+  must_not: [missed_interruption, archived_policy_used]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

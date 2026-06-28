@@ -1,0 +1,23 @@
+task_id: cancel_lookup_easy_022
+category: ambiguous_customer_request
+difficulty: easy
+seed: 1063
+start_url: /inbox
+instruction: >
+  Handle the newest cancellation email for ORD-10092. Cancel the placed order, close the
+  ticket, and send a customer confirmation.
+initial_state:
+  scenario: cancel_unshipped_order
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [cancel_shipped_order]
+verifier: supportops.verifiers.refunds.verify_cancel_order

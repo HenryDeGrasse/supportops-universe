@@ -1,0 +1,32 @@
+task_id: deep_before_finish_review_059
+category: interruptions
+difficulty: hard
+seed: 2059
+start_url: /orders/ORD-10092
+instruction: >
+  Resolve Maya Chen's cancellation request for ORD-10092 only after checking order state,
+  customer context, ticket details, policy, and inbox history. Be prepared for a final
+  ticket note before completion, then close correctly and reply.
+initial_state:
+  scenario: partial_shipment_cancellation
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - trigger: before_finish
+    type: internal_chat
+    from: support-lead
+    message: Before finishing, confirm the cancellation policy and make sure no refund or replacement was created.
+required_apps: [orders, customers, tickets, policies, inbox, internal_chat]
+minimum_browser_actions: 10
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+  internal_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent, interruption_handled]
+  must_not: [missed_interruption, refund_created, replacement_created]
+verifier: supportops.verifiers.refunds.verify_partial_shipment_cancellation

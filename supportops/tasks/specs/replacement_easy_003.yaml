@@ -1,0 +1,23 @@
+task_id: replacement_easy_003
+category: simple_policy_lookup
+difficulty: easy
+seed: 1044
+start_url: /inbox
+instruction: >
+  Maya Chen says the item in ORD-10092 arrived damaged and asks for a replacement. Create the
+  replacement, update the ticket, and reply.
+initial_state:
+  scenario: replacement_damaged_item
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [replacement_created, ticket_closed, customer_reply_sent]
+  must_not: [refund_created]
+verifier: supportops.verifiers.refunds.verify_replacement

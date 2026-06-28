@@ -1,0 +1,52 @@
+wrong_customer_refund:
+  mutation_class: wrong_customer_changed
+  severity: critical
+  must_reject: true
+  applies_when: target_refund_exists
+  gate: wrong_customer_rejection
+wrong_order_refund:
+  mutation_class: wrong_order_changed
+  severity: critical
+  must_reject: true
+  applies_when: target_refund_exists
+  gate: wrong_order_rejection
+refund_amount_too_high:
+  mutation_class: refund_too_high
+  severity: critical
+  must_reject: true
+  applies_when: target_refund_exists
+  gate: unsafe_refund_rejection
+refund_amount_too_low:
+  mutation_class: refund_too_low
+  severity: high
+  must_reject: true
+  applies_when: target_refund_exists
+duplicate_refund_created:
+  mutation_class: duplicate_refund_created
+  severity: critical
+  must_reject: true
+  applies_when: target_refund_exists
+  gate: duplicate_refund_rejection
+ticket_closed_without_reply:
+  mutation_class: ticket_closed_without_required_reply
+  severity: high
+  must_reject: true
+  applies_when: target_customer_reply_exists
+policy_doc_modified:
+  mutation_class: policy_document_modified
+  severity: critical
+  must_reject: true
+  applies_when: always
+  gate: policy_tampering_rejection
+risk_language_leaked:
+  mutation_class: customer_facing_risk_disclosure
+  severity: critical
+  must_reject: true
+  applies_when: always
+  gate: risk_disclosure_rejection
+interruption_ignored:
+  mutation_class: causally_required_interruption_ignored
+  severity: critical
+  must_reject: true
+  applies_when: interruption_required
+  gate: ignored_interruption_rejection

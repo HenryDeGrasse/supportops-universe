@@ -1,0 +1,24 @@
+task_id: old_policy_medium_035
+category: ambiguous_customer_request
+difficulty: medium
+seed: 1076
+start_url: /policies
+instruction: >
+  A policy search may show archived refund guidance first. Use the current late-delivery
+  policy for ORD-10092, then update ticket state and reply.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [policy_version_used_current, refund_created, correct_refund_amount, ticket_closed]
+  must_not: [archived_policy_used]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

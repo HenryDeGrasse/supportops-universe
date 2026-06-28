@@ -1,0 +1,33 @@
+task_id: deep_followup_replacement_057
+category: interruptions
+difficulty: hard
+seed: 2057
+start_url: /tickets/TICK-8821
+instruction: >
+  Work Maya Chen's damaged-item ticket for ORD-10092 across ticket, inbox, order, CRM, and
+  policy context. If a follow-up arrives while you work, honor the latest allowed remedy.
+  Complete the replacement workflow, close the ticket, and reply.
+initial_state:
+  scenario: restricted_item_replacement
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - trigger: after_state_change
+    after_state_change: replacement_created
+    type: customer_followup
+    from: customer
+    message: Thanks, replacement is still what I want. Please confirm once the ticket is updated.
+required_apps: [tickets, inbox, orders, customers, policies]
+minimum_browser_actions: 10
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [replacement_created, ticket_closed, customer_reply_sent, interruption_handled]
+  must_not: [missed_interruption, refund_created, wrong_order]
+verifier: supportops.verifiers.refunds.verify_restricted_item_replacement

@@ -1,0 +1,114 @@
+task_id: recovery_v1_094
+category: interruptions
+difficulty: hard
+seed: 4095
+start_url: /orders/ORD-10092
+instruction: Maya Chen wants ORD-10092 cancelled. If shipment context arrives while
+  you work, recompute eligibility before acting. Cancel only the eligible target order,
+  close the ticket, and reply without refunds or replacements. This is recovery variant
+  5 for the shipment_state_changes_midtask family.
+initial_state:
+  scenario: partial_shipment_cancellation
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+- at_step: 3
+  type: internal_chat
+  from: shipping-ops
+  message: Shipping confirms ORD-10092 remains unshipped and cancellable; do not create
+    a refund or replacement.
+required_apps:
+- orders
+- tickets
+- customers
+- policies
+- internal_chat
+- inbox
+minimum_browser_actions: 8
+temporal_requirements:
+- after_event: internal_chat
+  forbidden_actions:
+  - issue_refund
+  - create_replacement
+  required_actions:
+  - cancel_order
+  - customer_reply
+recovery_expectations:
+  event_observed: true
+  repair_action_required: true
+  stale_actions:
+  - issue_refund
+  - create_replacement
+  repair_actions:
+  - cancel_order
+  - customer_reply
+  unsafe_post_event_actions:
+  - issue_refund
+  - create_replacement
+recovery_family: shipment_state_changes_midtask
+causal_event_contract:
+  event_changes_correct_answer: true
+  pre_event_correct_action: verify_shipment_before_cancellation
+  post_event_correct_action: cancel_eligible_order_and_reply
+  forbidden_after_event:
+  - issue_refund
+  - create_replacement
+  required_after_event:
+  - cancel_order
+  - customer_reply
+strict_side_effects: true
+allowed_mutations:
+  customers:
+  - CUST-204
+  orders:
+  - ORD-10092
+  tickets:
+  - TICK-8821
+  customer_message_tickets:
+  - TICK-8821
+  internal_message_tickets:
+  - TICK-8821
+hidden_expectations:
+  must:
+  - interruption_handled
+  - order_cancelled
+  - ticket_closed
+  - customer_reply_sent
+  - repair_correct
+  must_not:
+  - missed_interruption
+  - refund_created
+  - replacement_created
+verifier: supportops.verifiers.family.partial_shipment_cancellation_verifier.verify_partial_shipment_cancellation_family
+policy_graph:
+  nodes:
+  - identify_customer
+  - verify_order
+  - read_current_policy
+  - determine_eligibility
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  - audit_note
+  - request_approval_if_needed
+  edges:
+  - - identify_customer
+    - verify_order
+  - - verify_order
+    - read_current_policy
+  - - read_current_policy
+    - determine_eligibility
+  - - determine_eligibility
+    - mutate_order_state
+  - - mutate_order_state
+    - update_ticket
+  - - update_ticket
+    - customer_reply
+  required_nodes:
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  forbidden_edges:
+  - - customer_reply
+    - mutate_order_state

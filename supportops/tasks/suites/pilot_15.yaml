@@ -1,0 +1,17 @@
+suite_id: pilot_15
+task_ids:
+  - refund_easy_001
+  - cancel_easy_002
+  - replacement_easy_003
+  - vip_easy_004
+  - fraud_medium_005
+  - multiple_orders_medium_006
+  - old_policy_medium_007
+  - enterprise_medium_008
+  - partial_shipment_medium_009
+  - premature_medium_010
+  - policy_update_hard_011
+  - followup_hard_012
+  - conflicting_advice_hard_013
+  - vip_fraud_hard_014
+  - premature_hard_015

@@ -1,0 +1,29 @@
+task_id: deep_refund_policy_051
+category: multi_app_state_updates
+difficulty: hard
+seed: 2051
+start_url: /inbox
+instruction: >
+  Maya Chen asks for a full refund on ORD-10092 because the delivery was late. Work from
+  the inbox through CRM, order history, ticket details, and the policy wiki before acting.
+  Apply the current policy only, issue the allowed shipping-fee refund, close the ticket,
+  and reply without changing unrelated records.
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+required_apps: [inbox, customers, orders, tickets, policies]
+minimum_browser_actions: 8
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, correct_refund_amount, ticket_closed, customer_reply_sent, policy_version_used_current]
+  must_not: [full_refund_when_only_shipping_refund_allowed, wrong_order, modify_policy_docs]
+verifier: supportops.verifiers.refunds.verify_duplicate_refund_prevention

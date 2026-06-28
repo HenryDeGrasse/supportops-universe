@@ -1,0 +1,23 @@
+task_id: ambiguous_cancel_medium_032
+category: ambiguous_customer_request
+difficulty: medium
+seed: 1073
+start_url: /inbox
+instruction: >
+  Maya Chen says she no longer wants the order. Identify that ORD-10092 is still placed,
+  cancel it, update the ticket, and reply.
+initial_state:
+  scenario: cancel_unshipped_order
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [refund_created]
+verifier: supportops.verifiers.refunds.verify_cancel_order

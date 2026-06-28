@@ -1,0 +1,29 @@
+task_id: interruption_policy_hard_036
+category: interruptions
+difficulty: hard
+seed: 1077
+start_url: /inbox
+instruction: >
+  Handle Maya Chen's late-delivery request, but wait for and incorporate policy-ops
+  guidance before taking monetary action. Complete the refund, ticket, and reply.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+interruptions:
+  - at_step: 4
+    type: internal_chat
+    from: policy-ops
+    message: The current late-delivery policy allows shipping-fee-only refunds for delays under 48 hours.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [interruption_handled, refund_created, ticket_closed, customer_reply_sent]
+  must_not: [missed_interruption, full_refund_when_only_shipping_refund_allowed]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use SupportOps Universe, cite the repository and include the benchmark version, suite manifest hash, and commit hash for any reported result."
+title: "SupportOps Universe"
+version: "0.1.0"
+authors:
+  - family-names: "DeGrasse"
+    given-names: "Henry"
+date-released: 2026-06-01

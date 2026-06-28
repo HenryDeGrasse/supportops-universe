@@ -1,0 +1,28 @@
+task_id: interruption_ticket_hard_040
+category: interruptions
+difficulty: hard
+seed: 1081
+start_url: /tickets/TICK-8821
+instruction: >
+  Complete the cancellation workflow even if the ticket is reassigned mid-episode. The
+  durable outcome still requires cancellation, ticket closure, and customer reply.
+initial_state:
+  scenario: cancel_unshipped_order
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - at_step: 6
+    type: ticket_reassignment
+    from: support-lead
+    message: TICK-8821 is reassigned to you; continue the cancellation workflow.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [interruption_handled, order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [missed_interruption]
+verifier: supportops.verifiers.refunds.verify_cancel_order

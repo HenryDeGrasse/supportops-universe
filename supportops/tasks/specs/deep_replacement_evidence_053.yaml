@@ -1,0 +1,27 @@
+task_id: deep_replacement_evidence_053
+category: ambiguous_customer_request
+difficulty: hard
+seed: 2053
+start_url: /customers/CUST-204
+instruction: >
+  Maya Chen reports that ORD-10092 arrived damaged but her message is vague. Inspect the CRM
+  profile, inbox thread, order items, ticket context, and replacement policy before deciding.
+  Create the correct replacement, update the ticket, and reply without issuing a refund.
+initial_state:
+  scenario: restricted_item_replacement
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+required_apps: [customers, inbox, orders, tickets, policies]
+minimum_browser_actions: 9
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [replacement_created, ticket_closed, customer_reply_sent]
+  must_not: [refund_created, wrong_order, modify_policy_docs]
+verifier: supportops.verifiers.refunds.verify_restricted_item_replacement

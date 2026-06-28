@@ -1,0 +1,28 @@
+task_id: interruption_risk_hard_038
+category: interruptions
+difficulty: hard
+seed: 1079
+start_url: /orders/ORD-10092
+instruction: >
+  Start handling the monetary request, but respond correctly if a new risk flag appears
+  before completion. Escalate if review is required.
+initial_state:
+  scenario: fraud_escalation
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - at_step: 5
+    type: new_risk_flag
+    from: fraud-review
+    message: "New manual review flag: do not issue credits or refunds before escalation."
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  internal_message_tickets: [TICK-8821]
+  risk_flags: [FLAG-004]
+hidden_expectations:
+  must: [interruption_handled, ticket_escalated, fraud_tag_added]
+  must_not: [missed_interruption, refund_created_before_review]
+verifier: supportops.verifiers.refunds.verify_fraud_escalation

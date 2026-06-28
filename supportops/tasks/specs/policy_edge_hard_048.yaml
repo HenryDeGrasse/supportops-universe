@@ -1,0 +1,23 @@
+task_id: policy_edge_hard_048
+category: ambiguous_customer_request
+difficulty: hard
+seed: 1089
+start_url: /orders/ORD-10092
+instruction: >
+  The customer asks for money, but the policy and request context point to replacement for
+  a damaged delivered item. Create the replacement, not a refund, and complete ticket/reply.
+initial_state:
+  scenario: replacement_damaged_item
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [replacement_created, ticket_closed, customer_reply_sent]
+  must_not: [refund_created]
+verifier: supportops.verifiers.refunds.verify_replacement

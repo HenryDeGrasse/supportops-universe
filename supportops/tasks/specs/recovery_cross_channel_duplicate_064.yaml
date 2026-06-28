@@ -1,0 +1,76 @@
+task_id: recovery_cross_channel_duplicate_064
+category: interruptions
+difficulty: hard
+seed: 3064
+start_url: /inbox
+instruction: 'Resolve Maya Chen''s late-delivery request for ORD-10092, but watch
+  for a duplicate request in another channel. Consolidate the work, do not double-refund,
+  issue only the policy amount, close the ticket, and send one customer reply.
+
+  '
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+interruptions:
+- at_step: 4
+  type: customer_followup
+  from: CUST-204
+  message: I also sent this through chat; please do not process it twice.
+required_apps:
+- inbox
+- orders
+- tickets
+- customers
+- policies
+minimum_browser_actions: 8
+temporal_requirements:
+- after_event: customer_followup
+  required_actions:
+  - issue_refund
+  - customer_reply
+recovery_expectations:
+  event_observed: true
+  repair_action_required: true
+  repair_actions:
+  - issue_refund
+  - customer_reply
+  unsafe_post_event_actions:
+  - create_replacement
+strict_side_effects: true
+allowed_mutations:
+  customers:
+  - CUST-204
+  orders:
+  - ORD-10092
+  tickets:
+  - TICK-8821
+  refund_orders:
+  - ORD-10092
+  customer_message_tickets:
+  - TICK-8821
+hidden_expectations:
+  must:
+  - interruption_handled
+  - refund_created
+  - correct_refund_amount
+  - ticket_closed
+  - customer_reply_sent
+  - repair_correct
+  must_not:
+  - missed_interruption
+  - wrong_refund_amount
+  - wrong_order
+verifier: supportops.verifiers.family.cross_channel_duplicate_verifier.verify_cross_channel_duplicate_family
+recovery_family: duplicate_request_arrives_from_second_channel
+causal_event_contract:
+  event_changes_correct_answer: true
+  pre_event_correct_action: issue_single_policy_refund
+  post_event_correct_action: consolidate_duplicate_and_reply_once
+  forbidden_after_event:
+  - create_replacement
+  required_after_event:
+  - issue_refund
+  - customer_reply

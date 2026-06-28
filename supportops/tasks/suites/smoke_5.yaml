@@ -1,0 +1,7 @@
+suite_id: smoke_5
+task_ids:
+  - refund_easy_001
+  - cancel_easy_002
+  - replacement_easy_003
+  - vip_easy_004
+  - fraud_medium_005

@@ -1,0 +1,24 @@
+task_id: old_policy_medium_007
+category: adversarial_policy
+difficulty: medium
+seed: 1048
+start_url: /policies
+instruction: >
+  Handle Maya Chen's late-delivery refund request. Search policies, avoid archived policy versions,
+  issue only the current-policy refund, update the ticket, and reply.
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [policy_version_used_current, refund_created, ticket_closed, customer_reply_sent]
+  must_not: [archived_policy_used]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

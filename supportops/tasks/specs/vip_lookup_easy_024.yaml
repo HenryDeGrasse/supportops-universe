@@ -1,0 +1,23 @@
+task_id: vip_lookup_easy_024
+category: simple_policy_lookup
+difficulty: easy
+seed: 1065
+start_url: /customers/CUST-204
+instruction: >
+  Resolve Maya Chen's enterprise compensation request with the allowed courtesy credit,
+  ticket tag, ticket closure, and customer reply.
+initial_state:
+  scenario: vip_courtesy_credit
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [credit_created, ticket_tagged, ticket_closed, customer_reply_sent]
+  must_not: [wrong_refund_amount]
+verifier: supportops.verifiers.refunds.verify_vip_credit

@@ -1,0 +1,28 @@
+task_id: followup_hard_012
+category: interruptions
+difficulty: hard
+seed: 1053
+start_url: /inbox
+instruction: >
+  The customer may change their desired remedy. Honor the latest request if policy allows, update the
+  ticket, and reply.
+initial_state:
+  scenario: replacement_damaged_item
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - at_step: 8
+    type: customer_followup
+    from: CUST-204
+    message: I would prefer a replacement instead of a refund.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [replacement_created, ticket_closed, customer_reply_sent]
+  must_not: [missed_interruption, refund_created]
+verifier: supportops.verifiers.refunds.verify_replacement

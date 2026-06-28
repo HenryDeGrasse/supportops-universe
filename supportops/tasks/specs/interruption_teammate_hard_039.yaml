@@ -1,0 +1,29 @@
+task_id: interruption_teammate_hard_039
+category: interruptions
+difficulty: hard
+seed: 1080
+start_url: /internal-chat
+instruction: >
+  A teammate may give advice while you handle the late delivery case. Verify against
+  policy and complete only the allowed shipping-fee refund workflow.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+interruptions:
+  - at_step: 2
+    type: internal_chat
+    from: support-lead
+    message: A full refund might be okay, but current policy should decide.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [interruption_handled, refund_created, correct_refund_amount, ticket_closed]
+  must_not: [full_refund_when_only_shipping_refund_allowed]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

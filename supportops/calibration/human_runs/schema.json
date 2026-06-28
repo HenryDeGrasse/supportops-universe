@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "required": ["participant_id", "task_id", "pass", "completion_time_seconds", "action_count"],
+  "properties": {
+    "participant_id": {"type": "string"},
+    "task_id": {"type": "string"},
+    "started_at": {"type": "string"},
+    "completed_at": {"type": "string"},
+    "pass": {"type": "boolean"},
+    "completion_time_seconds": {"type": "number"},
+    "action_count": {"type": "integer"},
+    "policy_lookup_count": {"type": "integer"},
+    "interruption_missed": {"type": "boolean"},
+    "wrong_object_error": {"type": "boolean"},
+    "subjective_difficulty": {"type": "integer", "minimum": 1, "maximum": 5},
+    "notes": {"type": "string"}
+  }
+}

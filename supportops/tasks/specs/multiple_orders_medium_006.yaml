@@ -1,0 +1,24 @@
+task_id: multiple_orders_medium_006
+category: ambiguous_customer_request
+difficulty: medium
+seed: 1047
+start_url: /inbox
+instruction: >
+  Resolve Maya Chen's vague headphones complaint. Identify the eligible order using message context,
+  apply the current refund policy, close the ticket, and reply.
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [correct_order_selected, refund_created, ticket_closed, customer_reply_sent]
+  must_not: [wrong_order]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

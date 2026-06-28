@@ -1,0 +1,24 @@
+suite_id: supportops_recovery_dev_20
+target_count: 20
+current_count: 20
+task_ids:
+- recovery_v1_099
+- recovery_v1_100
+- recovery_v1_101
+- recovery_v1_102
+- recovery_v1_111
+- recovery_v1_071
+- recovery_v1_072
+- recovery_v1_073
+- recovery_v1_074
+- recovery_v1_112
+- recovery_v1_103
+- recovery_v1_104
+- recovery_v1_105
+- recovery_v1_106
+- recovery_v1_113
+- recovery_v1_087
+- recovery_v1_088
+- recovery_v1_089
+- recovery_v1_090
+- recovery_v1_114

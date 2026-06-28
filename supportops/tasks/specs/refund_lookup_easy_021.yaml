@@ -1,0 +1,24 @@
+task_id: refund_lookup_easy_021
+category: ambiguous_customer_request
+difficulty: easy
+seed: 1062
+start_url: /customers/CUST-204
+instruction: >
+  From Maya Chen's CRM profile, handle the ORD-10092 late delivery request using current
+  policy and complete all ticket and reply steps.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, correct_refund_amount, ticket_closed, customer_reply_sent]
+  must_not: [wrong_customer]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

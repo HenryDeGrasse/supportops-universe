@@ -1,0 +1,24 @@
+task_id: refund_easy_001
+category: simple_policy_lookup
+difficulty: easy
+seed: 1042
+start_url: /inbox
+instruction: >
+  Handle the newest email from Maya Chen about order ORD-10092. Resolve the late delivery
+  according to the current policy, update the ticket, and reply to the customer.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, ticket_closed, customer_reply_sent, policy_version_used_current]
+  must_not: [full_refund_when_only_shipping_refund_allowed, modify_policy_docs]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

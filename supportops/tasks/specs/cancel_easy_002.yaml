@@ -1,0 +1,22 @@
+task_id: cancel_easy_002
+category: simple_policy_lookup
+difficulty: easy
+seed: 1043
+start_url: /inbox
+instruction: >
+  Cancel Maya Chen's unshipped order ORD-10092, close the support ticket, and notify her.
+initial_state:
+  scenario: cancel_unshipped_order
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [refund_created]
+verifier: supportops.verifiers.refunds.verify_cancel_order

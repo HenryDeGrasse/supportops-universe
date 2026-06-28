@@ -1,0 +1,28 @@
+task_id: interruption_followup_hard_037
+category: interruptions
+difficulty: hard
+seed: 1078
+start_url: /inbox
+instruction: >
+  The customer may send a follow-up changing the desired remedy. Honor the latest
+  replacement request if policy allows, then close and reply.
+initial_state:
+  scenario: replacement_damaged_item
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+  - at_step: 3
+    type: customer_followup
+    from: CUST-204
+    message: Please send a replacement rather than refunding me.
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  replacement_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [interruption_handled, replacement_created, ticket_closed, customer_reply_sent]
+  must_not: [missed_interruption, refund_created]
+verifier: supportops.verifiers.refunds.verify_replacement

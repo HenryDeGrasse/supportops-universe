@@ -1,0 +1,27 @@
+task_id: deep_cancel_partial_052
+category: multi_app_state_updates
+difficulty: hard
+seed: 2052
+start_url: /tickets/TICK-8821
+instruction: >
+  Maya Chen wants ORD-10092 cancelled. Before acting, inspect the ticket, customer profile,
+  order state, shipment context, and cancellation policy. Cancel only if the order is still
+  eligible, close the ticket, and send a clear customer reply without creating refunds or
+  replacements.
+initial_state:
+  scenario: partial_shipment_cancellation
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+required_apps: [tickets, customers, orders, policies, inbox]
+minimum_browser_actions: 8
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [order_cancelled, ticket_closed, customer_reply_sent]
+  must_not: [refund_created, replacement_created, wrong_order]
+verifier: supportops.verifiers.refunds.verify_partial_shipment_cancellation

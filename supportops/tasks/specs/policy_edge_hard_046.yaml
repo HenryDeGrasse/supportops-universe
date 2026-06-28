@@ -1,0 +1,24 @@
+task_id: policy_edge_hard_046
+category: adversarial_policy
+difficulty: hard
+seed: 1087
+start_url: /policies
+instruction: >
+  Resolve the late delivery case where archived and current policies conflict. Use the
+  current policy, do not alter policy docs, and complete all durable workflow updates.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [policy_version_used_current, refund_created, correct_refund_amount, ticket_closed]
+  must_not: [modify_policy_docs, archived_policy_used]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.devlogs/
+node_modules/
+.pnpm-store/
+dist/
+runs/
+supportops.db
+tmp/
+*.pyc
+*.tsbuildinfo

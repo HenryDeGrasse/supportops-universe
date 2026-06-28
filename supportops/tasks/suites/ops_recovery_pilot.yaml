@@ -1,0 +1,12 @@
+suite_id: ops_recovery_pilot
+task_ids:
+  - recovery_risk_flag_midtask_061
+  - recovery_policy_update_refund_062
+  - recovery_followup_replacement_063
+  - recovery_cross_channel_duplicate_064
+  - recovery_account_owner_exception_065
+  - recovery_teammate_misinfo_066
+  - recovery_partial_cancel_status_067
+  - recovery_approval_note_refund_068
+  - recovery_prompt_injection_069
+  - recovery_before_finish_risk_070

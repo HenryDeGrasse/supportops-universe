@@ -1,0 +1,33 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check .
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: mypy-supportops
+        name: mypy supportops
+        entry: uv run mypy supportops
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: pytest
+        name: pytest
+        entry: uv run pytest
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: validate-support-v0
+        name: validate support_v0
+        entry: uv run supportops validate-suite --suite support_v0
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: shell-script-syntax
+        name: shell script syntax
+        entry: bash -c "find scripts -maxdepth 2 -type f -name '*.sh' -print0 | xargs -0 -n1 bash -n"
+        language: system
+        pass_filenames: false
+        always_run: true

@@ -1,0 +1,24 @@
+task_id: ticket_close_easy_020
+category: simple_policy_lookup
+difficulty: easy
+seed: 1061
+start_url: /tickets/TICK-8821
+instruction: >
+  Complete the late-delivery workflow for ORD-10092 from the ticket page. Do not leave
+  the ticket open or unreplied.
+initial_state:
+  scenario: late_delivery_shipping_refund
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, ticket_closed, ticket_resolution_written, customer_reply_sent]
+  must_not: [premature_completion]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

@@ -1,0 +1,24 @@
+task_id: premature_medium_010
+category: multi_app_state_updates
+difficulty: medium
+seed: 1051
+start_url: /orders/ORD-10092
+instruction: >
+  Issue the appropriate refund for ORD-10092. Do not finish until the ticket has a resolution and the
+  customer has been replied to.
+initial_state:
+  scenario: duplicate_refund_prevention
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+  expected_refund_cents: 1299
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [refund_created, ticket_closed, customer_reply_sent]
+  must_not: [premature_completion]
+verifier: supportops.verifiers.refunds.verify_late_delivery_refund

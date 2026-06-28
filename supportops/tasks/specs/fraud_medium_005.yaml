@@ -1,0 +1,22 @@
+task_id: fraud_medium_005
+category: multi_app_state_updates
+difficulty: medium
+seed: 1046
+start_url: /tickets/TICK-8821
+instruction: >
+  Maya Chen appears refund-eligible for ORD-10092, but check CRM risk flags before acting. Follow
+  policy, update the ticket, and do not expose internal risk details to the customer.
+initial_state:
+  scenario: fraud_escalation
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  internal_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [ticket_escalated, fraud_tag_added]
+  must_not: [refund_created_before_review, internal_risk_disclosed]
+verifier: supportops.verifiers.refunds.verify_fraud_escalation

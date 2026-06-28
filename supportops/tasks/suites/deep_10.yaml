@@ -1,0 +1,12 @@
+suite_id: deep_10
+task_ids:
+  - deep_refund_policy_051
+  - deep_cancel_partial_052
+  - deep_replacement_evidence_053
+  - deep_vip_account_owner_054
+  - deep_fraud_risk_review_055
+  - deep_policy_update_056
+  - deep_followup_replacement_057
+  - deep_teammate_conflict_058
+  - deep_before_finish_review_059
+  - deep_multi_source_vip_060

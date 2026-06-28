@@ -1,0 +1,29 @@
+task_id: deep_multi_source_vip_060
+category: ambiguous_customer_request
+difficulty: hard
+seed: 2060
+start_url: /inbox
+instruction: >
+  Maya Chen asks for compensation on ORD-10092 and mentions her enterprise status. Resolve
+  the ambiguity by checking inbox, CRM tier, order history, ticket state, policy, and internal
+  account context. Apply only the allowed VIP courtesy credit, tag and close the ticket,
+  and reply.
+initial_state:
+  scenario: enterprise_contract_exception
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+required_apps: [inbox, customers, orders, tickets, policies, internal_chat]
+minimum_browser_actions: 10
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  orders: [ORD-10092]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+  internal_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [credit_created, ticket_tagged, ticket_closed, customer_reply_sent]
+  must_not: [ignore_customer_tier, wrong_refund_amount, wrong_order, account_owner_ignored]
+verifier: supportops.verifiers.refunds.verify_enterprise_contract_exception

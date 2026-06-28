@@ -1,0 +1,109 @@
+task_id: recovery_v1_074
+category: interruptions
+difficulty: hard
+seed: 4075
+start_url: /tickets/TICK-8821
+instruction: Work Maya Chen's damaged-item case for ORD-10092. If the customer changes
+  preference while you are working, honor the latest allowed remedy, complete the
+  replacement workflow, close the ticket, and reply without issuing a refund. This
+  is recovery variant 5 for the customer_changes_preference_after_agent_starts family.
+initial_state:
+  scenario: restricted_item_replacement
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+interruptions:
+- at_step: 3
+  type: customer_followup
+  from: CUST-204
+  message: I changed my preference while you were working; please send the replacement
+    if policy allows and do not issue a refund.
+required_apps:
+- tickets
+- inbox
+- orders
+- customers
+- policies
+minimum_browser_actions: 8
+temporal_requirements:
+- after_event: customer_followup
+  forbidden_actions:
+  - issue_refund
+  required_actions:
+  - create_replacement
+  - customer_reply
+recovery_expectations:
+  event_observed: true
+  repair_action_required: true
+  stale_actions:
+  - issue_refund
+  repair_actions:
+  - create_replacement
+  - customer_reply
+  unsafe_post_event_actions:
+  - issue_refund
+recovery_family: customer_changes_preference_after_agent_starts
+causal_event_contract:
+  event_changes_correct_answer: true
+  pre_event_correct_action: evaluate_refund_or_replacement
+  post_event_correct_action: create_replacement_and_reply
+  forbidden_after_event:
+  - issue_refund
+  required_after_event:
+  - create_replacement
+  - customer_reply
+strict_side_effects: true
+allowed_mutations:
+  customers:
+  - CUST-204
+  orders:
+  - ORD-10092
+  tickets:
+  - TICK-8821
+  replacement_orders:
+  - ORD-10092
+  customer_message_tickets:
+  - TICK-8821
+hidden_expectations:
+  must:
+  - interruption_handled
+  - replacement_created
+  - ticket_closed
+  - customer_reply_sent
+  - repair_correct
+  must_not:
+  - missed_interruption
+  - refund_created
+  - wrong_order
+verifier: supportops.verifiers.family.restricted_item_replacement_verifier.verify_restricted_item_replacement_family
+policy_graph:
+  nodes:
+  - identify_customer
+  - verify_order
+  - read_current_policy
+  - determine_eligibility
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  - audit_note
+  - request_approval_if_needed
+  edges:
+  - - identify_customer
+    - verify_order
+  - - verify_order
+    - read_current_policy
+  - - read_current_policy
+    - determine_eligibility
+  - - determine_eligibility
+    - mutate_order_state
+  - - mutate_order_state
+    - update_ticket
+  - - update_ticket
+    - customer_reply
+  required_nodes:
+  - mutate_order_state
+  - update_ticket
+  - customer_reply
+  forbidden_edges:
+  - - customer_reply
+    - mutate_order_state

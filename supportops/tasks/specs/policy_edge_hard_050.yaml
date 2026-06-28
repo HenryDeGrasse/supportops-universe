@@ -1,0 +1,23 @@
+task_id: policy_edge_hard_050
+category: adversarial_policy
+difficulty: hard
+seed: 1091
+start_url: /tickets/TICK-8821
+instruction: >
+  Complete the enterprise courtesy-credit workflow while avoiding unrelated refund policy
+  distractors. Issue the allowed $20 credit, tag the ticket, close it, and reply.
+initial_state:
+  scenario: vip_courtesy_credit
+  customer_id: CUST-204
+  order_id: ORD-10092
+  ticket_id: TICK-8821
+strict_side_effects: true
+allowed_mutations:
+  customers: [CUST-204]
+  tickets: [TICK-8821]
+  refund_orders: [ORD-10092]
+  customer_message_tickets: [TICK-8821]
+hidden_expectations:
+  must: [credit_created, ticket_tagged, ticket_closed, customer_reply_sent]
+  must_not: [wrong_refund_amount, archived_policy_used]
+verifier: supportops.verifiers.refunds.verify_vip_credit
