@@ -1,15 +1,44 @@
+# Local environment and secrets
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
 __pycache__/
+*.py[cod]
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
-.devlogs/
+.coverage
+coverage/
+htmlcov/
+
+# Frontend and build outputs
 node_modules/
+apps/web/node_modules/
 .pnpm-store/
 dist/
+apps/web/dist/
+*.tsbuildinfo
+
+# Local runtime data and run artifacts
+.devlogs/
 runs/
 supportops.db
+supportops.db-*
+*.db
+*.sqlite
+*.sqlite3
 tmp/
-*.pyc
-*.tsbuildinfo
+
+# Browser/test artifacts
+playwright-report/
+test-results/
+screenshots/
+browser_trace.zip
+browser_video.webm
+trace.zip
+*.trace.zip
+*.webm
+*.mp4

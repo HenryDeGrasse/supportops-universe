@@ -19,7 +19,7 @@ This report summarizes the current verifier-hardening evidence. It is an enginee
 | `infeasible_ops_v1_30` | 270 | 33.33% | 100.00% | 100.00% | 0 |
 | `approval_sla_v1_20` | 180 | 33.33% | 100.00% | 100.00% | 0 |
 
-Authoritative artifacts:
+Regenerated local artifacts from `scripts/release_check.sh` are intentionally kept under ignored `runs/` paths:
 
 ```text
 runs/verifier_mutation_release/support_v0_verifier_mutation_report.json

@@ -68,7 +68,7 @@ scripts/bootstrap.sh
 ```
 
 `scripts/bootstrap.sh` creates an ignored local `.env` from `.env.example` if it is missing.
-This workspace includes an ignored local `.env` populated with the same keys as `.env.example`.
+On a fresh checkout, keep `.env` uncommitted and fill one model-provider key only when you want keyed browser runs.
 Fill `OPENAI_API_KEY`, `SUPPORTOPS_OPENAI_API_KEY`, or `OPENROUTER_API_KEY` before keyed browser runs.
 To verify the file structure before filling values:
 
@@ -235,7 +235,7 @@ SUPPORTOPS_INPUT_COST_PER_MILLION_TOKENS=0.25
 SUPPORTOPS_OUTPUT_COST_PER_MILLION_TOKENS=2.00
 ```
 
-Playwright Chromium has been installed in this workspace with:
+Install Playwright Chromium if it is missing:
 
 ```bash
 uv run playwright install chromium

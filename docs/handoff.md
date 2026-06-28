@@ -1,13 +1,13 @@
 # Handoff
 
-This repo has passed the complete keyed browser acceptance path with OpenRouter and Docker in this workspace.
+The current recorded evidence includes a complete keyed browser acceptance path with OpenRouter and Docker.
 
 For a requirement-by-requirement status map, see `docs/completion_audit.md`.
 
 ## Return Steps
 
-The ignored local `.env` already exists with the keys from `.env.example`.
-On a fresh checkout, `scripts/bootstrap.sh` creates `.env` from `.env.example` if it is missing.
+On a fresh checkout, `scripts/bootstrap.sh` creates an ignored local `.env` from `.env.example` if it is missing.
+Keep `.env` uncommitted and fill one model-provider key only when you want keyed browser runs.
 You can verify the file shape without starting long checks:
 
 ```bash
@@ -97,7 +97,7 @@ Latest live keyed evidence in this workspace:
 - `scripts/final_acceptance.sh smoke refund_easy_001` passed with OpenRouter, `react-browser`, model/tool calls, screenshots, Playwright trace, browser video, and verifier score 1.0.
 - `scripts/run_browser_suite.sh smoke_5` passed 5/5 with OpenRouter across refund, cancellation, replacement, VIP credit, and fraud-escalation scenarios.
 - `scripts/run_browser_suite.sh support_v0` completed all 50 tasks with OpenRouter in `runs/2026-05-29_18-09-39-346573` during final acceptance; run assertions passed for model calls, task/state/verifier/metrics artifacts, trace events, screenshots, Playwright traces, and browser videos. The benchmark pass rate was 80%, with remaining failures reported mostly as semantic `missed_interruption` cases.
-- `scripts/check.sh` passed after the keyed-agent changes with 174 pytest tests, mypy, ruff, wheel install, frontend build, suite validation, oracle baselines, and scripted browser smoke.
+- `scripts/check.sh` passed after the keyed-agent changes with 219 pytest tests, mypy, ruff, wheel install, frontend build, suite validation, oracle baselines, and scripted browser smoke.
 - `scripts/run_docker_smoke.sh` passed after the keyed-agent changes with API/web health, seeded customer check, Vite shell check, and teardown.
 
 For the complete return pass in one command:
